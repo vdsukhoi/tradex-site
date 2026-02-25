@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeX – Learn to Trade</title>
+    <!-- Use Tailwind via CDN for quick styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom colours for the TradeX brand -->
+    <style>
+      :root {
+        --tx-bg: #070a0f;
+        --tx-panel: rgba(255, 255, 255, 0.05);
+        --tx-border: rgba(255, 255, 255, 0.1);
+        --tx-primary: #00e5a8;
+        --tx-primary-soft: rgba(0, 229, 168, 0.14);
+        --tx-gold: #f6c177;
+      }
+      body {
+        background: var(--tx-bg);
+        color: white;
+        font-family: Inter, sans-serif;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen">
+    <!-- Header -->
+    <header
+      class="sticky top-0 w-full border-b border-white/10 bg-[#070a0f]/80 backdrop-blur-lg"
+    >
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+        <a href="/" class="text-xl font-semibold">TradeX</a>
+        <nav class="hidden space-x-6 text-sm text-white/70 md:block">
+          <a href="#curriculum" class="hover:text-white">Curriculum</a>
+          <a href="#pricing" class="hover:text-white">Pricing</a>
+          <a href="#faq" class="hover:text-white">FAQ</a>
+        </nav>
+        <div class="space-x-3">
+          <a
+            href="#"
+            class="hidden rounded-lg px-4 py-2 text-sm text-white/80 hover:bg-white/10 md:inline"
+            >Log in</a
+          >
+          <a
+            href="#"
+            class="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-black hover:bg-white/90"
+            >Start Free</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="py-16">
+        <div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 md:grid-cols-2">
+          <div>
+            <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/60">
+              CMT‑Enhanced • Gamified Learning • Paper Trading
+            </p>
+            <h1 class="text-4xl font-semibold leading-tight sm:text-5xl">
+              Learn to Trade.
+              <span class="block text-white/80">Don’t Be the 90%.</span>
+            </h1>
+            <p class="mt-4 max-w-xl text-white/70">
+              TradeX is a structured, interactive platform for Forex, Crypto, Equities, and
+              Commodities—built on institutional‑grade technical analysis.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a
+                href="#"
+                class="rounded-lg bg-white px-5 py-3 text-sm font-semibold text-black hover:bg-white/90"
+                >Start Free</a
+              >
+              <a
+                href="#curriculum"
+                class="rounded-lg border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10"
+                >View Curriculum</a
+              >
+            </div>
+            <div class="mt-6 flex flex-wrap gap-2 text-xs text-white/60">
+              <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1">Quizzes</span>
+              <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1">Challenges</span>
+              <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1">XP & Streaks</span>
+              <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1">Paper Trading</span>
+              <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1">Badges</span>
+            </div>
+          </div>
+          <!-- Mock Panel representing Lesson Player -->
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-6 shadow">
+            <h3 class="mb-4 text-lg font-semibold">Lesson Player Preview</h3>
+            <p class="text-sm text-white/70">
+              This preview represents the interactive lesson player used in TradeX. For a live
+              example, <a href="tradex_lesson.html" class="underline">open a lesson</a>.
+            </p>
+            <div class="mt-4 h-40 rounded-lg bg-white/10"></div>
+            <div class="mt-4 flex gap-2">
+              <span class="rounded-full bg-white px-3 py-1 text-xs font-semibold text-black"
+                >Learn</span
+              >
+              <span class="rounded-full bg-white/10 px-3 py-1 text-xs text-white/70">Quiz</span>
+              <span class="rounded-full bg-white/10 px-3 py-1 text-xs text-white/70"
+                >Practice</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works Section -->
+      <section class="py-16" id="how-it-works">
+        <div class="mx-auto max-w-6xl px-4">
+          <div class="mb-10">
+            <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-white/60">
+              How it works
+            </p>
+            <h2 class="text-2xl font-semibold sm:text-3xl">A simple loop that builds real skill</h2>
+            <p class="mt-3 text-white/70">
+              Learn → Prove it → Practice safely. Repeat until you’re consistent.
+            </p>
+          </div>
+          <div class="grid gap-4 md:grid-cols-3">
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+              <h3 class="text-lg font-semibold">Learn</h3>
+              <p class="mt-2 text-sm text-white/70">
+                Structured modules that build real market literacy—not random tips.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+              <h3 class="text-lg font-semibold">Prove it</h3>
+              <p class="mt-2 text-sm text-white/70">
+                Quizzes + pattern drills turn knowledge into skill.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+              <h3 class="text-lg font-semibold">Practice safely</h3>
+              <p class="mt-2 text-sm text-white/70">
+                Paper trading challenges with risk rules and performance review.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Curriculum Section -->
+      <section class="py-16" id="curriculum">
+        <div class="mx-auto max-w-6xl px-4">
+          <div class="mb-10">
+            <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-white/60">
+              Curriculum
+            </p>
+            <h2 class="text-2xl font-semibold sm:text-3xl">A complete path—not a playlist</h2>
+            <p class="mt-3 text-white/70">
+              Start with a shared foundation, then specialize by market, then master systems and live practice.
+            </p>
+          </div>
+          <div class="grid gap-4 lg:grid-cols-3">
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+              <div class="flex items-start justify-between">
+                <h3 class="text-lg font-semibold">Phase 1: Foundation Track</h3>
+                <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/70"
+                  >Required</span
+                >
+              </div>
+              <ul class="mt-4 space-y-2 text-sm text-white/70">
+                <li>Markets & Money Basics</li>
+                <li>TA Foundation</li>
+                <li>Candlestick Mastery</li>
+                <li>Classical Chart Patterns</li>
+                <li>Technical Indicators</li>
+                <li>Volume & Market Internals</li>
+                <li>Sentiment & Market Cycles</li>
+                <li>Relative Strength</li>
+                <li>Cycle Theory & Elliott Wave</li>
+                <li>Risk Management (Mandatory)</li>
+                <li>Trading Psychology</li>
+              </ul>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+              <div class="flex items-start justify-between">
+                <h3 class="text-lg font-semibold">Phase 2: Market Specialization</h3>
+                <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/70"
+                  >Choose 1+</span
+                >
+              </div>
+              <ul class="mt-4 space-y-2 text-sm text-white/70">
+                <li>Forex</li>
+                <li>Crypto</li>
+                <li>Equities</li>
+                <li>Commodities</li>
+              </ul>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+              <div class="flex items-start justify-between">
+                <h3 class="text-lg font-semibold">Phase 3: Advanced Mastery</h3>
+                <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/70"
+                  >After specialization</span
+                >
+              </div>
+              <ul class="mt-4 space-y-2 text-sm text-white/70">
+                <li>Systematic & Algorithmic Trading</li>
+                <li>Quantitative Techniques</li>
+                <li>Portfolio & Strategy Development</li>
+                <li>Paper Trading & Graduation Challenge</li>
+              </ul>
+            </div>
+          </div>
+          <div class="mt-8 text-center">
+            <a
+              href="#"
+              class="inline-block rounded-lg bg-white px-5 py-3 text-sm font-semibold text-black hover:bg-white/90"
+              >Start Free</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing Section -->
+      <section class="py-16" id="pricing">
+        <div class="mx-auto max-w-6xl px-4">
+          <div class="mb-10">
+            <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-white/60">
+              Pricing
+            </p>
+            <h2 class="text-2xl font-semibold sm:text-3xl">Start free. Upgrade when you’re ready.</h2>
+            <p class="mt-3 text-white/70">
+              Keep this simple for the MVP—expand later.
+            </p>
+          </div>
+          <div class="grid gap-4 md:grid-cols-2">
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+              <h3 class="text-lg font-semibold">Free</h3>
+              <p class="mt-2 text-sm text-white/70">Get started and build momentum.</p>
+              <ul class="mt-4 space-y-2 text-sm text-white/70">
+                <li>Core lessons (limited)</li>
+                <li>Basic quizzes</li>
+                <li>Limited challenges</li>
+              </ul>
+              <a
+                href="#"
+                class="mt-6 inline-block rounded-lg bg-white px-5 py-3 text-sm font-semibold text-black hover:bg-white/90"
+                >Start Free</a
+              >
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+              <h3 class="text-lg font-semibold">Pro</h3>
+              <p class="mt-2 text-sm text-white/70">
+                Full curriculum + advanced practice + paper trading systems.
+              </p>
+              <ul class="mt-4 space-y-2 text-sm text-white/70">
+                <li>Full curriculum access</li>
+                <li>All challenges + quest lines</li>
+                <li>Paper trading + analytics</li>
+                <li>Leaderboard + graduation challenge</li>
+              </ul>
+              <a
+                href="#"
+                class="mt-6 inline-block rounded-lg border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10"
+                >Go Pro</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="py-16" id="faq">
+        <div class="mx-auto max-w-6xl px-4">
+          <div class="mb-10">
+            <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-white/60">
+              FAQ
+            </p>
+            <h2 class="text-2xl font-semibold sm:text-3xl">Common questions</h2>
+          </div>
+          <div class="grid gap-4 md:grid-cols-2">
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+              <p class="font-semibold">Is TradeX good for beginners?</p>
+              <p class="mt-2 text-sm text-white/70">
+                Yes. Everyone starts in Phase 1 with a structured foundation before specializing.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+              <p class="font-semibold">Do I need real money to start?</p>
+              <p class="mt-2 text-sm text-white/70">
+                No. You can practice with paper trading challenges before risking capital.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+              <p class="font-semibold">Can I skip Risk Management?</p>
+              <p class="mt-2 text-sm text-white/70">No. It’s mandatory before market specialization unlocks.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+              <p class="font-semibold">Which markets does TradeX cover?</p>
+              <p class="mt-2 text-sm text-white/70">Forex, Crypto, Equities, and Commodities.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+              <p class="font-semibold">How does the leaderboard work?</p>
+              <p class="mt-2 text-sm text-white/70">
+                It prioritizes risk‑adjusted performance—not just raw P&L.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section class="py-16">
+        <div class="mx-auto max-w-6xl px-4">
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-10 text-center">
+            <h2 class="text-2xl font-semibold sm:text-3xl">
+              Start your first lesson in 60 seconds.
+            </h2>
+            <p class="mx-auto mt-3 max-w-xl text-white/70">
+              Learn → quiz → practice. Earn XP, build streaks, and develop real risk discipline.
+            </p>
+            <div class="mt-6 flex flex-wrap justify-center gap-3">
+              <a
+                href="#"
+                class="rounded-lg bg-white px-6 py-3 text-sm font-semibold text-black hover:bg-white/90"
+                >Start Free</a
+              >
+              <a
+                href="#curriculum"
+                class="rounded-lg border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10"
+                >View Curriculum</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-10">
+      <div class="mx-auto max-w-6xl flex flex-col gap-4 px-4 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-sm text-white/60">
+          © 2026 TradeX
+        </p>
+        <div class="flex gap-4 text-sm text-white/60">
+          <a href="#" class="hover:text-white">Terms</a>
+          <a href="#" class="hover:text-white">Privacy</a>
+          <a href="#" class="hover:text-white">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

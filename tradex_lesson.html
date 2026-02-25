@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TradeX — Head & Shoulders Pattern</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --panel: #0f1218;
+    --panel2: #141820;
+    --border: #1e2430;
+    --border2: #252d3a;
+    --accent: #00d4aa;
+    --accent2: #0091ff;
+    --accent3: #ff6b35;
+    --gold: #f5c842;
+    --text: #e8ecf0;
+    --muted: #5a6478;
+    --muted2: #8892a4;
+    --green: #00c97a;
+    --red: #ff4d6a;
+    --purple: #a78bfa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    font-size: 14px;
+  }
+
+  /* ── SIDEBAR ───────────────────────────────────────────── */
+  .sidebar {
+    width: 260px;
+    min-width: 260px;
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .logo-area {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-mark {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 13px;
+    color: #000;
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: 0.04em;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .xp-bar-wrap {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .xp-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .xp-level {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .xp-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted2);
+  }
+
+  .xp-bar {
+    height: 4px;
+    background: var(--border2);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .xp-fill {
+    height: 100%;
+    width: 62%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+    transition: width 0.6s cubic-bezier(.4,0,.2,1);
+  }
+
+  .track-header {
+    padding: 16px 20px 8px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .module-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 10px 10px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border2) transparent;
+  }
+
+  .module-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+    margin-bottom: 2px;
+  }
+
+  .module-item:hover { background: var(--panel2); }
+
+  .module-item.active {
+    background: rgba(0, 212, 170, 0.08);
+    border: 1px solid rgba(0, 212, 170, 0.2);
+  }
+
+  .module-item.done .mod-icon { background: var(--green); color: #000; }
+
+  .mod-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--border2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+
+  .module-item.active .mod-icon {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #000;
+  }
+
+  .mod-name {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted2);
+    line-height: 1.3;
+    flex: 1;
+  }
+
+  .module-item.active .mod-name { color: var(--text); font-weight: 500; }
+  .module-item.done .mod-name { color: var(--muted); }
+
+  .mod-xp {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .streak-badge {
+    margin: 12px 20px;
+    padding: 10px 14px;
+    background: rgba(245, 200, 66, 0.07);
+    border: 1px solid rgba(245, 200, 66, 0.2);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .streak-badge .fire { font-size: 18px; }
+
+  .streak-text { font-size: 12px; color: var(--gold); font-weight: 500; }
+  .streak-sub { font-size: 11px; color: var(--muted); }
+
+  /* ── MAIN CONTENT ─────────────────────────────────────── */
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .topbar {
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .lesson-breadcrumb {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .lesson-breadcrumb span { color: var(--muted2); }
+  .lesson-breadcrumb .sep { color: var(--border2); }
+
+  .lesson-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--text);
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .badge-pill {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.04em;
+  }
+
+  .badge-cmt { background: rgba(167, 139, 250, 0.12); color: var(--purple); border: 1px solid rgba(167, 139, 250, 0.25); }
+  .badge-inter { background: rgba(245, 200, 66, 0.1); color: var(--gold); border: 1px solid rgba(245, 200, 66, 0.2); }
+
+  .progress-steps {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .step-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border2);
+    transition: background 0.3s;
+  }
+
+  .step-dot.done { background: var(--green); }
+  .step-dot.active { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+
+  /* ── SPLIT LAYOUT ─────────────────────────────────────── */
+  .content-split {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+  }
+
+  /* ── CHART PANEL ─────────────────────────────────────── */
+  .chart-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .chart-toolbar {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .chart-asset {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .asset-ticker {
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .asset-price {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: var(--green);
+  }
+
+  .asset-change {
+    font-size: 12px;
+    color: var(--green);
+  }
+
+  .chart-divider { flex: 1; }
+
+  .tf-group {
+    display: flex;
+    gap: 2px;
+    background: var(--panel2);
+    border-radius: 6px;
+    padding: 3px;
+  }
+
+  .tf-btn {
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    cursor: pointer;
+    color: var(--muted);
+    border: none;
+    background: transparent;
+    transition: all 0.15s;
+  }
+
+  .tf-btn:hover { color: var(--text); }
+  .tf-btn.active { background: var(--accent); color: #000; font-weight: 700; }
+
+  .chart-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: rgba(0, 212, 170, 0.06);
+    border-bottom: 1px solid rgba(0, 212, 170, 0.12);
+    font-size: 12px;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .hint-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  .chart-embed {
+    flex: 1;
+    position: relative;
+    min-height: 0;
+  }
+
+  .chart-embed iframe,
+  .chart-embed .tradingview-widget-container {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  /* ── LESSON PANEL ─────────────────────────────────────── */
+  .lesson-panel {
+    width: 360px;
+    min-width: 360px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .lesson-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .lesson-tab {
+    flex: 1;
+    padding: 12px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+    letter-spacing: 0.03em;
+  }
+
+  .lesson-tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .lesson-tab:hover { color: var(--text); }
+
+  .lesson-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border2) transparent;
+  }
+
+  .lesson-section {
+    display: none;
+  }
+
+  .lesson-section.active {
+    display: block;
+    animation: fadeIn 0.2s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .concept-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    background: rgba(0, 145, 255, 0.1);
+    color: var(--accent2);
+    border: 1px solid rgba(0, 145, 255, 0.2);
+  }
+
+  .lesson-h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+
+  .lesson-body {
+    font-size: 13.5px;
+    color: var(--muted2);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .lesson-body strong { color: var(--text); font-weight: 500; }
+
+  .info-card {
+    background: var(--panel2);
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+
+  .info-card-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .info-card-title::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 14px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  .pattern-steps {
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .pattern-steps li {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: var(--muted2);
+    line-height: 1.5;
+    counter-increment: step;
+  }
+
+  .pattern-steps li::before {
+    content: counter(step);
+    min-width: 22px;
+    height: 22px;
+    background: rgba(0, 212, 170, 0.1);
+    border: 1px solid rgba(0, 212, 170, 0.25);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .formula-block {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--border2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 14px;
+    margin: 12px 0;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    line-height: 1.7;
+  }
+
+  .formula-block .comment {
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .divider-line {
+    height: 1px;
+    background: var(--border);
+    margin: 18px 0;
+  }
+
+  /* QUIZ SECTION */
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .quiz-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    padding: 2px 8px;
+    background: var(--panel2);
+    border-radius: 4px;
+  }
+
+  .quiz-q {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .quiz-option {
+    padding: 11px 14px;
+    background: var(--panel2);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--muted2);
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .quiz-option:hover {
+    border-color: var(--accent);
+    color: var(--text);
+    background: rgba(0, 212, 170, 0.05);
+  }
+
+  .quiz-option.correct {
+    background: rgba(0, 201, 122, 0.08);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  .quiz-option.wrong {
+    background: rgba(255, 77, 106, 0.08);
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  .quiz-option.selected { pointer-events: none; }
+
+  .opt-letter {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    background: var(--border2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: background 0.15s;
+  }
+
+  .quiz-option.correct .opt-letter { background: var(--green); color: #000; }
+  .quiz-option.wrong .opt-letter { background: var(--red); color: #fff; }
+  .quiz-option:hover .opt-letter { background: var(--accent); color: #000; }
+
+  .quiz-feedback {
+    display: none;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 4px;
+    margin-bottom: 16px;
+  }
+
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct-fb { background: rgba(0, 201, 122, 0.08); border: 1px solid rgba(0, 201, 122, 0.2); color: var(--green); }
+  .quiz-feedback.wrong-fb { background: rgba(255, 77, 106, 0.08); border: 1px solid rgba(255, 77, 106, 0.2); color: var(--red); }
+
+  /* CHART TASK */
+  .chart-task {
+    background: rgba(0, 145, 255, 0.05);
+    border: 1px solid rgba(0, 145, 255, 0.15);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+
+  .chart-task-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .chart-task p {
+    font-size: 13px;
+    color: var(--muted2);
+    line-height: 1.6;
+  }
+
+  .chart-task p strong { color: var(--text); }
+
+  /* BOTTOM BAR */
+  .lesson-footer {
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .xp-earn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .xp-earn span { font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; }
+
+  .btn {
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+  }
+
+  .btn-primary:hover { background: #00f0c0; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0, 212, 170, 0.3); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted2);
+    border: 1px solid var(--border2);
+  }
+
+  .btn-ghost:hover { color: var(--text); border-color: var(--muted); }
+
+  .btn-pair { display: flex; gap: 8px; }
+
+  /* XP POPUP */
+  .xp-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    background: var(--panel);
+    border: 1px solid var(--accent);
+    border-radius: 16px;
+    padding: 32px 40px;
+    text-align: center;
+    box-shadow: 0 0 60px rgba(0, 212, 170, 0.2);
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(.34,1.56,.64,1);
+  }
+
+  .xp-popup.show {
+    opacity: 1;
+    pointer-events: all;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .xp-popup-icon { font-size: 48px; margin-bottom: 12px; }
+  .xp-popup-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .xp-popup-sub { font-size: 14px; color: var(--muted2); margin-bottom: 20px; }
+  .xp-popup-score {
+    font-family: 'Space Mono', monospace;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .xp-popup-detail { font-size: 12px; color: var(--muted); }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 99;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .overlay.show { opacity: 1; pointer-events: all; }
+
+  /* REAL CASE TAG */
+  .real-case-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: rgba(255, 107, 53, 0.08);
+    border: 1px solid rgba(255, 107, 53, 0.2);
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 12px;
+    color: var(--accent3);
+    font-weight: 500;
+  }
+
+  .scrollbar-style::-webkit-scrollbar { width: 4px; }
+  .scrollbar-style::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar-style::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="logo-area">
+    <div class="logo-mark">TX</div>
+    <div class="logo-text">TradeX</div>
+  </div>
+
+  <div class="xp-bar-wrap">
+    <div class="xp-meta">
+      <div class="xp-level">⚡ TRADER LVL 4</div>
+      <div class="xp-num">1,240 / 2,000 XP</div>
+    </div>
+    <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+  </div>
+
+  <div class="track-header">Track 4 — Chart Patterns</div>
+  <div class="module-list scrollbar-style">
+    <div class="module-item done">
+      <div class="mod-icon">✓</div>
+      <div class="mod-name">Support & Resistance</div>
+      <div class="mod-xp">+80</div>
+    </div>
+    <div class="module-item done">
+      <div class="mod-icon">✓</div>
+      <div class="mod-name">Trend Lines & Channels</div>
+      <div class="mod-xp">+80</div>
+    </div>
+    <div class="module-item done">
+      <div class="mod-icon">✓</div>
+      <div class="mod-name">Double Tops & Bottoms</div>
+      <div class="mod-xp">+100</div>
+    </div>
+    <div class="module-item active">
+      <div class="mod-icon">📐</div>
+      <div class="mod-name">Head & Shoulders Pattern</div>
+      <div class="mod-xp">+120</div>
+    </div>
+    <div class="module-item">
+      <div class="mod-icon">🔒</div>
+      <div class="mod-name">Triangles: Sym, Asc, Desc</div>
+      <div class="mod-xp">+120</div>
+    </div>
+    <div class="module-item">
+      <div class="mod-icon">🔒</div>
+      <div class="mod-name">Flags & Pennants</div>
+      <div class="mod-xp">+100</div>
+    </div>
+    <div class="module-item">
+      <div class="mod-icon">🔒</div>
+      <div class="mod-name">Confirming Breakouts (ATR)</div>
+      <div class="mod-xp">+140</div>
+    </div>
+  </div>
+
+  <div class="streak-badge">
+    <div class="fire">🔥</div>
+    <div>
+      <div class="streak-text">7-Day Streak</div>
+      <div class="streak-sub">Keep it going!</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div>
+      <div class="lesson-breadcrumb">
+        <span>Phase 1</span>
+        <span class="sep">›</span>
+        <span>Track 4: Chart Patterns</span>
+        <span class="sep">›</span>
+        <span style="color: var(--text);">Head & Shoulders</span>
+      </div>
+      <div class="lesson-title" style="margin-top:4px;">Head & Shoulders — Reversal Pattern</div>
+    </div>
+    <div class="topbar-right">
+      <div class="badge-pill badge-cmt">CMT L2 §4.1</div>
+      <div class="badge-pill badge-inter">🟡 Intermediate</div>
+      <div class="progress-steps">
+        <div class="step-dot done"></div>
+        <div class="step-dot done"></div>
+        <div class="step-dot active"></div>
+        <div class="step-dot"></div>
+        <div class="step-dot"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPLIT CONTENT -->
+  <div class="content-split">
+
+    <!-- CHART PANEL -->
+    <div class="chart-panel">
+      <div class="chart-toolbar">
+        <div class="chart-asset">
+          <div class="asset-ticker">AAPL</div>
+          <div class="asset-price">$213.49</div>
+          <div class="asset-change">▲ +1.2%</div>
+        </div>
+        <div style="font-size:11px; color:var(--muted); font-family:'Space Mono',monospace;">NASDAQ</div>
+        <div class="chart-divider"></div>
+        <div class="tf-group">
+          <button class="tf-btn">1H</button>
+          <button class="tf-btn">4H</button>
+          <button class="tf-btn active">1D</button>
+          <button class="tf-btn">1W</button>
+          <button class="tf-btn">1M</button>
+        </div>
+        <div style="font-size:11px; color:var(--muted); padding:3px 8px; background:var(--panel2); border-radius:5px; font-family:'Space Mono',monospace; cursor:pointer;" onclick="toggleSymbol()">⇄ Symbol</div>
+      </div>
+      <div class="chart-hint">
+        <div class="hint-dot"></div>
+        Look for the Left Shoulder → Head → Right Shoulder formation. The neckline connects the two reaction lows.
+      </div>
+      <div class="chart-embed">
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container" style="height:100%;width:100%">
+          <div id="tradingview_chart" style="height:calc(100% - 32px);width:100%"></div>
+          <div class="tradingview-widget-copyright" style="padding:4px 12px; font-size:10px; color:var(--muted);">
+            <a href="https://www.tradingview.com/" rel="noopener" target="_blank" style="color:var(--muted); text-decoration:none;">Charts by TradingView</a>
+          </div>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+
+    <!-- LESSON PANEL -->
+    <div class="lesson-panel">
+      <div class="lesson-tabs">
+        <div class="lesson-tab active" onclick="showTab('learn')">📖 Learn</div>
+        <div class="lesson-tab" onclick="showTab('quiz')">🎯 Quiz</div>
+        <div class="lesson-tab" onclick="showTab('practice')">📊 Practice</div>
+      </div>
+
+      <div class="lesson-content scrollbar-style">
+
+        <!-- LEARN TAB -->
+        <div class="lesson-section active" id="tab-learn">
+          <div class="concept-tag">📐 Reversal Pattern</div>
+
+          <div class="real-case-banner">
+            🎯 Real case: AAPL 2021–2022 topping pattern — H&S that preceded a 28% decline
+          </div>
+
+          <div class="lesson-h1">Head & Shoulders Top</div>
+
+          <p class="lesson-body">
+            The <strong>Head & Shoulders (H&S) Top</strong> is one of the most reliable reversal patterns in technical analysis. It signals that an uptrend is exhausting — buyers are losing control, and sellers are stepping in at progressively lower levels.
+          </p>
+
+          <div class="info-card">
+            <div class="info-card-title">Pattern Anatomy</div>
+            <ol class="pattern-steps">
+              <li><strong>Left Shoulder</strong> — Price rallies to a high, then pulls back. Buyers still in control but showing early fatigue.</li>
+              <li><strong>Head</strong> — Price pushes to a <em>higher</em> high (the head), then pulls back again to a similar level as the first dip.</li>
+              <li><strong>Right Shoulder</strong> — Price rallies again but fails to reach the head's high. This lower high is the key signal — momentum is fading.</li>
+              <li><strong>Neckline Break</strong> — A close below the line connecting the two reaction lows confirms the pattern. This is the entry trigger.</li>
+            </ol>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-title">Price Target Formula (CMT L2)</div>
+            <div class="formula-block">
+              <span class="comment">// Bearish target calculation</span><br>
+              Depth = (Head High − Neckline) / Neckline<br>
+              Target = Neckline − (Neckline × Depth)<br><br>
+              <span class="comment">// Example from chart:</span><br>
+              Depth = ($182 − $157) / $157 = 15.9%<br>
+              Target = $157 × (1 − 0.159) = <strong>$132</strong>
+            </div>
+          </div>
+
+          <div class="divider-line"></div>
+
+          <p class="lesson-body">
+            <strong>Volume confirmation:</strong> Ideal H&S patterns show decreasing volume on the right shoulder — meaning buyers are exhausted and sellers are gaining control without needing to push hard.
+          </p>
+
+          <div class="info-card">
+            <div class="info-card-title">Risk Management</div>
+            <ol class="pattern-steps">
+              <li><strong>Entry:</strong> Short on confirmed neckline break (use ATR × 0.5 below neckline as trigger per CMT method — better R:R than 3% rule)</li>
+              <li><strong>Stop Loss:</strong> Above the right shoulder high (invalidation level)</li>
+              <li><strong>Target:</strong> Pattern depth subtracted from neckline</li>
+              <li><strong>R:R Check:</strong> Only take the trade if reward ÷ risk ≥ 2.0</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- QUIZ TAB -->
+        <div class="lesson-section" id="tab-quiz">
+          <div class="concept-tag">🎯 Knowledge Check</div>
+          <div class="lesson-h1" style="font-size:17px; margin-bottom:16px;">Test Your Understanding</div>
+
+          <div id="q1-block">
+            <div class="quiz-header">
+              <div class="quiz-num">Q 1 / 3</div>
+            </div>
+            <div class="quiz-q">In a Head & Shoulders Top pattern, what does the Right Shoulder's failure to reach the Head's high indicate?</div>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="answerQ1(this, false, 'a')">
+                <div class="opt-letter">A</div>
+                The trend is strongly bullish and will continue upward
+              </div>
+              <div class="quiz-option" onclick="answerQ1(this, true, 'b')">
+                <div class="opt-letter">B</div>
+                Buying momentum is weakening — sellers are stepping in at lower levels
+              </div>
+              <div class="quiz-option" onclick="answerQ1(this, false, 'c')">
+                <div class="opt-letter">C</div>
+                Volume is increasing and confirming the uptrend
+              </div>
+              <div class="quiz-option" onclick="answerQ1(this, false, 'd')">
+                <div class="opt-letter">D</div>
+                The pattern is invalid and should be ignored
+              </div>
+            </div>
+            <div class="quiz-feedback" id="q1-fb"></div>
+          </div>
+
+          <div id="q2-block" style="display:none;">
+            <div class="quiz-header">
+              <div class="quiz-num">Q 2 / 3</div>
+            </div>
+            <div class="quiz-q">Using the CMT percentage method: if the Head is at $200 and the Neckline is at $170, what is the approximate price target after the neckline breaks?</div>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="answerQ2(this, false, 'a')">
+                <div class="opt-letter">A</div>
+                $155
+              </div>
+              <div class="quiz-option" onclick="answerQ2(this, false, 'b')">
+                <div class="opt-letter">B</div>
+                $145
+              </div>
+              <div class="quiz-option" onclick="answerQ2(this, true, 'c')">
+                <div class="opt-letter">C</div>
+                $140
+              </div>
+              <div class="quiz-option" onclick="answerQ2(this, false, 'd')">
+                <div class="opt-letter">D</div>
+                $130
+              </div>
+            </div>
+            <div class="quiz-feedback" id="q2-fb"></div>
+          </div>
+
+          <div id="q3-block" style="display:none;">
+            <div class="quiz-header">
+              <div class="quiz-num">Q 3 / 3</div>
+            </div>
+            <div class="quiz-q">Where should you place your stop loss on a short trade triggered by a H&S neckline break?</div>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="answerQ3(this, false, 'a')">
+                <div class="opt-letter">A</div>
+                Below the neckline
+              </div>
+              <div class="quiz-option" onclick="answerQ3(this, false, 'b')">
+                <div class="opt-letter">B</div>
+                Above the Head's high
+              </div>
+              <div class="quiz-option" onclick="answerQ3(this, true, 'c')">
+                <div class="opt-letter">C</div>
+                Above the Right Shoulder's high (pattern invalidation level)
+              </div>
+              <div class="quiz-option" onclick="answerQ3(this, false, 'd')">
+                <div class="opt-letter">D</div>
+                At the Left Shoulder's high
+              </div>
+            </div>
+            <div class="quiz-feedback" id="q3-fb"></div>
+          </div>
+        </div>
+
+        <!-- PRACTICE TAB -->
+        <div class="lesson-section" id="tab-practice">
+          <div class="concept-tag">📊 Chart Practice</div>
+          <div class="lesson-h1" style="font-size:17px; margin-bottom:12px;">Identify the Pattern</div>
+
+          <div class="chart-task">
+            <div class="chart-task-title">📡 Live Chart Task</div>
+            <p>Look at the <strong>AAPL daily chart</strong> loaded on the left. Using TradingView's drawing tools:</p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-title">Your Tasks</div>
+            <ol class="pattern-steps">
+              <li>Draw a <strong>horizontal neckline</strong> connecting the two reaction lows between the shoulders and the head</li>
+              <li>Label the <strong>Left Shoulder, Head, and Right Shoulder</strong> using the text tool</li>
+              <li>Mark your <strong>entry trigger</strong> (neckline break level)</li>
+              <li>Mark your <strong>stop loss</strong> level (above right shoulder)</li>
+              <li>Calculate and mark your <strong>price target</strong> using the % depth method</li>
+            </ol>
+          </div>
+
+          <div class="chart-task">
+            <div class="chart-task-title">💡 Pro Tip</div>
+            <p>Change the TradingView symbol to <strong>AAPL on the 1W timeframe</strong> and look at late 2021 to mid-2022 — you'll see a textbook H&S top that preceded a significant decline. This is a real historical case study.</p>
+          </div>
+
+          <div class="info-card" style="border-color: rgba(0,212,170,0.25);">
+            <div class="info-card-title">Switch Charts</div>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:4px;">
+              <div onclick="changeSymbol('AAPL')" style="padding:8px 12px; background:rgba(0,212,170,0.07); border:1px solid rgba(0,212,170,0.2); border-radius:6px; cursor:pointer; font-size:13px; color:var(--accent); font-family:'Space Mono',monospace; transition:all 0.15s;" onmouseover="this.style.background='rgba(0,212,170,0.15)'" onmouseout="this.style.background='rgba(0,212,170,0.07)'">
+                AAPL — 2021/2022 H&S Top ↗
+              </div>
+              <div onclick="changeSymbol('TSLA')" style="padding:8px 12px; background:var(--panel2); border:1px solid var(--border2); border-radius:6px; cursor:pointer; font-size:13px; color:var(--muted2); font-family:'Space Mono',monospace; transition:all 0.15s;" onmouseover="this.style.borderColor='var(--muted)'; this.style.color='var(--text)'" onmouseout="this.style.borderColor='var(--border2)'; this.style.color='var(--muted2)'">
+                TSLA — Classic H&S (2022) ↗
+              </div>
+              <div onclick="changeSymbol('META')" style="padding:8px 12px; background:var(--panel2); border:1px solid var(--border2); border-radius:6px; cursor:pointer; font-size:13px; color:var(--muted2); font-family:'Space Mono',monospace; transition:all 0.15s;" onmouseover="this.style.borderColor='var(--muted)'; this.style.color='var(--text)'" onmouseout="this.style.borderColor='var(--border2)'; this.style.color='var(--muted2)'">
+                META — H&S Bottom (2022) ↗
+              </div>
+              <div onclick="changeSymbol('EURUSD')" style="padding:8px 12px; background:var(--panel2); border:1px solid var(--border2); border-radius:6px; cursor:pointer; font-size:13px; color:var(--muted2); font-family:'Space Mono',monospace; transition:all 0.15s;" onmouseover="this.style.borderColor='var(--muted)'; this.style.color='var(--text)'" onmouseout="this.style.borderColor='var(--border2)'; this.style.color='var(--muted2)'">
+                EUR/USD — Forex H&S Example ↗
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end lesson-content -->
+
+      <div class="lesson-footer">
+        <div class="xp-earn">⚡ Earn <span>+120 XP</span> on completion</div>
+        <div class="btn-pair">
+          <button class="btn btn-ghost">← Back</button>
+          <button class="btn btn-primary" onclick="completeLesson()">Complete →</button>
+        </div>
+      </div>
+    </div><!-- end lesson-panel -->
+
+  </div><!-- end content-split -->
+</div><!-- end main -->
+
+<!-- XP POPUP -->
+<div class="overlay" id="overlay" onclick="closePopup()"></div>
+<div class="xp-popup" id="xpPopup">
+  <div class="xp-popup-icon">🏆</div>
+  <div class="xp-popup-title">Lesson Complete!</div>
+  <div class="xp-popup-sub">Head & Shoulders Pattern — mastered</div>
+  <div class="xp-popup-score">+120 XP</div>
+  <div class="xp-popup-detail">📐 CMT L2 §4.1 knowledge unlocked · 7-day streak maintained 🔥</div>
+  <button class="btn btn-primary" style="margin-top:20px; width:100%;" onclick="closePopup()">Next Lesson →</button>
+</div>
+
+<!-- TradingView -->
+<script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+
+<script>
+  let currentSymbol = 'AAPL';
+  let tvWidget = null;
+
+  function initChart(symbol) {
+    if (tvWidget) {
+      tvWidget.remove();
+    }
+    tvWidget = new TradingView.widget({
+      autosize: true,
+      symbol: symbol === 'EURUSD' ? 'FX:EURUSD' : `NASDAQ:${symbol}`,
+      interval: "W",
+      timezone: "Etc/UTC",
+      theme: "dark",
+      style: "1",
+      locale: "en",
+      toolbar_bg: "#0f1218",
+      enable_publishing: false,
+      allow_symbol_change: true,
+      container_id: "tradingview_chart",
+      hide_side_toolbar: false,
+      studies: ["Volume@tv-basicstudies"],
+      overrides: {
+        "paneProperties.background": "#0a0c10",
+        "paneProperties.backgroundType": "solid",
+        "paneProperties.vertGridProperties.color": "#1e2430",
+        "paneProperties.horzGridProperties.color": "#1e2430",
+        "scalesProperties.textColor": "#5a6478",
+        "mainSeriesProperties.candleStyle.upColor": "#00c97a",
+        "mainSeriesProperties.candleStyle.downColor": "#ff4d6a",
+        "mainSeriesProperties.candleStyle.borderUpColor": "#00c97a",
+        "mainSeriesProperties.candleStyle.borderDownColor": "#ff4d6a",
+        "mainSeriesProperties.candleStyle.wickUpColor": "#00c97a",
+        "mainSeriesProperties.candleStyle.wickDownColor": "#ff4d6a",
+      }
+    });
+    currentSymbol = symbol;
+    // Update ticker display
+    const tickers = { 'AAPL': 'AAPL', 'TSLA': 'TSLA', 'META': 'META', 'EURUSD': 'EUR/USD' };
+    document.querySelector('.asset-ticker').textContent = tickers[symbol] || symbol;
+  }
+
+  function changeSymbol(symbol) {
+    initChart(symbol);
+  }
+
+  function toggleSymbol() {
+    const symbols = ['AAPL', 'TSLA', 'META', 'EURUSD'];
+    const next = symbols[(symbols.indexOf(currentSymbol) + 1) % symbols.length];
+    changeSymbol(next);
+  }
+
+  // Timeframe buttons
+  document.querySelectorAll('.tf-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      const tf = this.textContent;
+      const tfMap = { '1H': '60', '4H': '240', '1D': 'D', '1W': 'W', '1M': 'M' };
+      if (tvWidget && tfMap[tf]) {
+        tvWidget.chart().setResolution(tfMap[tf]);
+      }
+    });
+  });
+
+  // Tab switching
+  function showTab(tab) {
+    document.querySelectorAll('.lesson-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.lesson-section').forEach(s => s.classList.remove('active'));
+    document.querySelector(`.lesson-tab:nth-child(${tab === 'learn' ? 1 : tab === 'quiz' ? 2 : 3})`).classList.add('active');
+    document.getElementById(`tab-${tab}`).classList.add('active');
+  }
+
+  // Quiz logic
+  let q1done = false, q2done = false, q3done = false;
+  let score = 0;
+
+  function answerQ1(el, correct, letter) {
+    if (q1done) return;
+    q1done = true;
+    document.querySelectorAll('#q1-block .quiz-option').forEach(o => o.classList.add('selected'));
+    el.classList.add(correct ? 'correct' : 'wrong');
+    if (correct) { el.classList.add('correct'); score++; }
+    const fb = document.getElementById('q1-fb');
+    fb.classList.add('show', correct ? 'correct-fb' : 'wrong-fb');
+    fb.textContent = correct
+      ? '✓ Correct! The lower right shoulder high is the clearest signal that bullish momentum is fading. Sellers are entering before buyers can push the price to new highs.'
+      : '✗ Not quite. Answer B — the right shoulder\'s failure to reach the head\'s high is a critical momentum divergence, signaling that the uptrend is losing steam.';
+    setTimeout(() => {
+      document.getElementById('q2-block').style.display = 'block';
+      document.getElementById('q2-block').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 1200);
+  }
+
+  function answerQ2(el, correct, letter) {
+    if (q2done) return;
+    q2done = true;
+    document.querySelectorAll('#q2-block .quiz-option').forEach(o => o.classList.add('selected'));
+    el.classList.add(correct ? 'correct' : 'wrong');
+    if (correct) score++;
+    const fb = document.getElementById('q2-fb');
+    fb.classList.add('show', correct ? 'correct-fb' : 'wrong-fb');
+    fb.textContent = correct
+      ? '✓ Correct! Depth = ($200 − $170) / $170 = 17.6%. Target = $170 × (1 − 0.176) = $140. Always use the % method for bearish targets to stay conservative.'
+      : '✗ Close — remember the CMT formula: Depth % = (Head − Neckline) / Neckline. Then subtract that % from the neckline. $170 − ($170 × 17.6%) = $140.';
+    setTimeout(() => {
+      document.getElementById('q3-block').style.display = 'block';
+      document.getElementById('q3-block').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 1200);
+  }
+
+  function answerQ3(el, correct, letter) {
+    if (q3done) return;
+    q3done = true;
+    document.querySelectorAll('#q3-block .quiz-option').forEach(o => o.classList.add('selected'));
+    el.classList.add(correct ? 'correct' : 'wrong');
+    if (correct) score++;
+    const fb = document.getElementById('q3-fb');
+    fb.classList.add('show', correct ? 'correct-fb' : 'wrong-fb');
+    fb.textContent = correct
+      ? '✓ Perfect! The right shoulder high is the pattern invalidation point. If price breaks above it, the H&S is broken and the trade thesis is wrong. Your stop belongs there.'
+      : '✗ The correct stop is above the Right Shoulder high — this is the level that, if breached, invalidates the H&S pattern entirely.';
+  }
+
+  function completeLesson() {
+    document.getElementById('overlay').classList.add('show');
+    document.getElementById('xpPopup').classList.add('show');
+    // Animate XP bar
+    document.getElementById('xpFill').style.width = '80%';
+  }
+
+  function closePopup() {
+    document.getElementById('overlay').classList.remove('show');
+    document.getElementById('xpPopup').classList.remove('show');
+  }
+
+  // Init chart on load
+  window.onload = () => {
+    initChart('AAPL');
+  };
+</script>
+</body>
+</html>
